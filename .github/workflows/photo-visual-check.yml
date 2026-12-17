@@ -18,23 +18,23 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
             const page=await browser.newPage({viewport:{width:1440,height:950}});
-            await page.goto('https://arselbeauty.github.io/?check=7ba9df9#zap',{waitUntil:'domcontentloaded'});
-            const info=await page.evaluate(()=>{const w=document.getElementById('raboty'),g=document.getElementById('vnutri');return {worksNext:w?.nextElementSibling?.id,galleryNext:g?.nextElementSibling?.id,bodyClass:document.body.className,visible:g&&getComputedStyle(g).display!=='none',count:g?.querySelectorAll('img').length}});
+            for(let n=0;n<12;n++){await page.goto('https://arselbeauty.github.io/?check=7d8c778-'+n+'#zap',{waitUntil:'domcontentloaded'});if(await page.locator('#raboty > .wrap > #vnutri').count())break;await page.waitForTimeout(5000);}
+            const info=await page.evaluate(()=>{const w=document.getElementById('raboty'),g=document.getElementById('vnutri');return {insideWorks:g?.parentElement?.parentElement===w,previous:g?.previousElementSibling?.className,next:g?.nextElementSibling?.className,bodyClass:document.body.className,visible:g&&getComputedStyle(g).display!=='none',count:g?.querySelectorAll('img').length}});
             console.log(JSON.stringify(info));
-            if(info.worksNext!=='vnutri'||info.galleryNext!=='kursy'||!info.visible||info.count!==4)throw Error('Incorrect live layout');
+            if(!info.insideWorks||!info.previous?.includes('sec-head')||!info.next?.includes('wg')||!info.visible||info.count!==4)throw Error('Incorrect live layout');
             await page.locator('#zap-photos img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()))});
-            await page.locator('#vnutri').scrollIntoViewIfNeeded();
+            await page.locator('#raboty > .wrap > .sec-head').scrollIntoViewIfNeeded(); await page.evaluate(()=>window.scrollTo(0,document.querySelector('#raboty > .wrap > .sec-head').getBoundingClientRect().top+window.scrollY-145));
             await page.waitForTimeout(800);
-            await page.locator('#vnutri').screenshot({path:'studio-gallery-final.jpg',type:'jpeg',quality:90});
+            await page.screenshot({path:'studio-gallery-position.jpg',type:'jpeg',quality:90});
             await page.locator('[data-city="yar"]').first().click();
             const hidden=await page.locator('#vnutri').isHidden();
             if(!hidden)throw Error('Gallery visible on wrong branch');
-            fs.writeFileSync('studio-gallery-final.json',JSON.stringify({...info,hiddenOnKrokhaleva:hidden},null,2));
+            fs.writeFileSync('studio-gallery-position.json',JSON.stringify({...info,hiddenOnKrokhaleva:hidden},null,2));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add studio-gallery-final.*
+          git add studio-gallery-position.*
           git commit -m 'Verify final public gallery position'
           git push

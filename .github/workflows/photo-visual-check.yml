@@ -1,4 +1,4 @@
-name: Screenshot published studio gallery
+name: Verify live gallery placement
 on:
   push:
     branches: [photo-visual-check]
@@ -10,38 +10,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Capture actual published site and diagnose
-        run: |
-          set -e
+      - run: |
           npm install --no-save playwright
           node <<'JS'
-          const { chromium } = require('playwright');
+          const {chromium}=require('playwright');
           const fs=require('fs');
-          (async () => {
-            const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
-            const page = await browser.newPage({viewport:{width:1440,height:950},deviceScaleFactor:1});
-            let response; for(let n=0;n<12;n++){ response=await page.goto('https://arselbeauty.github.io/?check=2be0928-'+n+'#zap-photos',{waitUntil:'domcontentloaded',timeout:30000}); if(await page.locator('#zap-photos').count())break; await page.waitForTimeout(5000); }
-            const html=await response.text();
-            const info=await page.evaluate(()=>({title:document.title,url:location.href,hasGallery:!!document.querySelector('#zap-photos'),hasInterior:!!document.querySelector('#vnutri'),text:document.body.innerText.slice(0,400)}));
-            console.log('HTTP',response.status(),JSON.stringify(info), 'HTML length',html.length,'source gallery',html.includes('id="zap-photos"'));
-            fs.writeFileSync('studio-gallery-diagnostic.json',JSON.stringify({status:response.status(),...info,sourceGallery:html.includes('id="zap-photos"')},null,2));
-            const gallery=page.locator('#zap-photos');
-            if(!await gallery.count())throw Error('Updated gallery missing from public page'); const target=gallery;
-            if(await target.count()){
-              await target.scrollIntoViewIfNeeded(); await page.locator('#vnutri .sec-head').evaluate(el=>el.classList.add('in'));
-              await target.locator('img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));});
-              await page.waitForTimeout(1000);
-              console.log('Images',await target.locator('img').evaluateAll(imgs=>imgs.map(i=>({url:i.currentSrc,width:i.naturalWidth,height:i.naturalHeight}))));
-              if(await target.locator('img').count()!==4 || !await target.locator('img').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)))throw Error('Missing images'); await target.screenshot({path:'studio-gallery-closeup.jpg',type:'jpeg',quality:90,timeout:10000});
-              await page.evaluate(()=>window.scrollTo(0,document.querySelector('#vnutri').getBoundingClientRect().top+window.scrollY-100));
-              await page.waitForTimeout(1000);
-            }
-            await page.screenshot({path:'studio-gallery-screenshot.jpg',type:'jpeg',quality:90});
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            const page=await browser.newPage({viewport:{width:1440,height:950}});
+            await page.goto('https://arselbeauty.github.io/?check=7ba9df9#zap',{waitUntil:'domcontentloaded'});
+            const info=await page.evaluate(()=>{const w=document.getElementById('raboty'),g=document.getElementById('vnutri');return {worksNext:w?.nextElementSibling?.id,galleryNext:g?.nextElementSibling?.id,bodyClass:document.body.className,visible:g&&getComputedStyle(g).display!=='none',count:g?.querySelectorAll('img').length}});
+            console.log(JSON.stringify(info));
+            if(info.worksNext!=='vnutri'||info.galleryNext!=='kursy'||!info.visible||info.count!==4)throw Error('Incorrect live layout');
+            await page.locator('#zap-photos img').evaluateAll(async imgs=>{await Promise.all(imgs.map(i=>i.decode()))});
+            await page.locator('#vnutri').scrollIntoViewIfNeeded();
+            await page.waitForTimeout(800);
+            await page.locator('#vnutri').screenshot({path:'studio-gallery-final.jpg',type:'jpeg',quality:90});
+            await page.locator('[data-city="yar"]').first().click();
+            const hidden=await page.locator('#vnutri').isHidden();
+            if(!hidden)throw Error('Gallery visible on wrong branch');
+            fs.writeFileSync('studio-gallery-final.json',JSON.stringify({...info,hiddenOnKrokhaleva:hidden},null,2));
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add studio-gallery-*
-          git commit -m 'Capture actual published page and diagnostics'
+          git add studio-gallery-final.*
+          git commit -m 'Verify final public gallery position'
           git push

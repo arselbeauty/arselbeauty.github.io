@@ -452,6 +452,25 @@ figure.noimg:before{content:attr(data-ph);display:flex;align-items:center;justif
 }
 @media(min-width:861px){.more-btn{display:none}}
 </style>
+<style id="arsel-dec-photo-style">
+.arsel-new-photos{margin-top:clamp(28px,5vw,56px)}
+.arsel-new-photos .subhead{margin:0 0 20px;padding:0}
+.arsel-new-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,18px)}
+.arsel-new-grid.team{grid-template-columns:repeat(3,minmax(0,1fr))}
+.arsel-new-grid figure{margin:0;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s)}
+.arsel-new-grid figure[hidden]{display:none}
+.arsel-new-grid a{display:block;overflow:hidden}
+.arsel-new-grid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;transition:transform .35s ease}
+@media(hover:hover){.arsel-new-grid a:hover img{transform:scale(1.025)}}
+.arsel-new-grid figcaption{padding:10px 12px;color:var(--muted);font-size:14px}
+.arsel-new-promo{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,40px);margin-top:30px}
+.arsel-new-promo img{display:block;width:100%;height:auto;border-radius:12px}
+.arsel-new-promo h3{font-size:clamp(29px,4vw,46px);margin:8px 0 16px}
+.arsel-new-promo p{color:var(--muted);margin:0 0 16px}
+.arsel-new-promo .tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:700}
+@media(max-width:760px){.arsel-new-grid,.arsel-new-grid.team{grid-template-columns:repeat(2,minmax(0,1fr))}.arsel-new-promo{grid-template-columns:1fr}.arsel-new-promo>a{max-width:250px;margin:auto}.arsel-new-grid figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.arsel-new-grid img{transition:none}}
+</style>
 </head>
 <body class="loc-zap">
 
@@ -593,6 +612,7 @@ figure.noimg:before{content:attr(data-ph);display:flex;align-items:center;justif
       </div>
     </div>
 
+  <div class="arsel-new-photos only-zap" id="team-photos"><div class="subhead"><span class="tag">Фотографии команды</span><h3>Наши <em>мастера</em></h3></div><div class="arsel-new-grid team"><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/41565ab9-9a28-45e2-8780-6f349645f26a.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Мастер студии «Арсель»"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/41565ab9-9a28-45e2-8780-6f349645f26a.webp" alt="Мастер студии «Арсель»" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a></figure><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/6e063444-a09c-499a-ab55-c1434666978b.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Мастер ногтевого сервиса студии «Арсель»"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/6e063444-a09c-499a-ab55-c1434666978b.webp" alt="Мастер ногтевого сервиса студии «Арсель»" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a></figure><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/07a3c432-a76c-4b5b-8069-e614fb0c009d.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Мастер студии «Арсель» с сертификатом"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/07a3c432-a76c-4b5b-8069-e614fb0c009d.webp" alt="Мастер студии «Арсель» с сертификатом" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a></figure></div></div>
   </div>
 </section>
 
@@ -704,6 +724,7 @@ figure.noimg:before{content:attr(data-ph);display:flex;align-items:center;justif
     </div>
 
     <p class="upd only-zap">Цены студии на Юбилейном - здесь принимает топ-мастер и работает полноценная подология. Точную сумму мастер подтверждает при записи.</p>
+  <div class="arsel-new-promo only-zap" id="zap-promo"><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/af8bd312-7450-40c5-98fa-ce8efbdfafac.webp" target="_blank" rel="noopener"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/af8bd312-7450-40c5-98fa-ce8efbdfafac.webp" alt="Купон на скидку 10% для новых клиентов на Запорожской, 1" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></a><div><span class="tag">Для новых клиентов · Запорожская, 1</span><h3>Скидка 10% по купону</h3><p>На маникюр с покрытием, педикюр, подологический педикюр и оформление бровей. Скидка действует при наличии купона для новых клиентов. Уточните актуальность акции при записи.</p><a class="btn btn-gold" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/af8bd312-7450-40c5-98fa-ce8efbdfafac.webp" target="_blank" rel="noopener">Открыть купон</a></div></div>
   </div>
 </section>
 
@@ -925,6 +946,7 @@ figure.noimg:before{content:attr(data-ph);display:flex;align-items:center;justif
       <figure><img src="cab-3.jpg" alt="Кабинет студии «Арсель»" loading="lazy" onerror="this.closest('figure').remove()"></figure>
       <figure><img src="cab-4.jpg" alt="Кабинет студии «Арсель»" loading="lazy" onerror="this.closest('figure').remove()"></figure>
     </div>
+  <div class="arsel-new-photos only-zap" id="zap-photos"><div class="subhead"><span class="tag">Юбилейный</span><h3>Студия <em>на Запорожской, 1</em></h3></div><div class="arsel-new-grid"><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/0da9dba4-cafe-4df1-91fd-18485ba55ba9.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Рабочее место мастера маникюра"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/0da9dba4-cafe-4df1-91fd-18485ba55ba9.webp" alt="Рабочее место мастера маникюра" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a><figcaption>Рабочее место мастера маникюра</figcaption></figure><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/f49d60f9-f1de-4411-92b0-ae50f4b5f401.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Кабинет педикюра"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/f49d60f9-f1de-4411-92b0-ae50f4b5f401.webp" alt="Кабинет педикюра" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a><figcaption>Кабинет педикюра</figcaption></figure><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/5a22fa33-4ef0-4749-ab53-860881eec6ed.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Угощение для гостей"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/5a22fa33-4ef0-4749-ab53-860881eec6ed.webp" alt="Угощение для гостей" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a><figcaption>Угощение для гостей</figcaption></figure><figure><a href="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/b7189c42-d6c3-4597-af91-c83591b0a679.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Награды студии"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NXmFrzcYY6dOqM1XJEPdYZ2MFa/b7189c42-d6c3-4597-af91-c83591b0a679.webp" alt="Награды студии" loading="lazy" decoding="async" width="1056" height="1408" onerror="this.closest('figure').hidden=true"></a><figcaption>Награды студии</figcaption></figure></div></div>
   </div>
 </section>
 -->

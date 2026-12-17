@@ -464,7 +464,8 @@ figure.noimg:before{content:attr(data-ph);display:flex;align-items:center;justif
 @media(hover:hover){.arsel-new-grid a:hover img{transform:scale(1.025)}}
 .arsel-new-grid figcaption{padding:10px 12px;color:var(--muted);font-size:14px}
 .arsel-new-promo{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px);background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,40px);margin-top:30px}
-.arsel-new-promo img{display:block;width:100%;height:auto;border-radius:12px}
+.arsel-new-promo>a{display:block;width:100%;aspect-ratio:928 / 1421;overflow:hidden;border-radius:12px}
+.arsel-new-promo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%;border-radius:0}
 .arsel-new-promo h3{font-size:clamp(29px,4vw,46px);margin:8px 0 16px}
 .arsel-new-promo p{color:var(--muted);margin:0 0 16px}
 .arsel-new-promo .tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:700}
